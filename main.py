@@ -21,13 +21,26 @@ Gate: the text is 126 UTF-8 characters, inside the 1-180 range.
 
 import os
 
+# Research levels (8 Dec 2026 ~22:10 WIB): SOL near $59-60, rejected at
+# $62-63 three sessions running, 24h range $58.68-$62.25, Dec 6 low $56.49.
+CALL_PRICE = "$56.80"
+REJECTION_LEVEL = "$63"
+FLOOR_LEVEL = "$58.68"
+PRIOR_LOW = "$56.49"
+PRIOR_LOW_DAY = "Dec 6"
+
 FORECAST = (
-    "SOL bottoms at $56.80: rejected twice at $63, the $58.68 floor "
-    "cracks overnight and the slide retests the Dec 6 low of $56.49."
+    f"SOL bottoms at {CALL_PRICE}: rejected twice at {REJECTION_LEVEL}, "
+    f"the {FLOOR_LEVEL} floor cracks overnight and the slide retests "
+    f"the {PRIOR_LOW_DAY} low of {PRIOR_LOW}."
 )
 
 
 def main() -> None:
+    # Gate self-check: one line, 1-180 UTF-8 chars, names one exact price.
+    assert "\n" not in FORECAST, "entry must be a single line"
+    assert 1 <= len(FORECAST.encode("utf-8")) <= 180, "entry outside 1-180 chars"
+    assert FORECAST.count("$") >= 2, "entry must name a price with a reason"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
